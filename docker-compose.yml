@@ -1,0 +1,40 @@
+x-develop: &default-develop
+  watch:
+    - action: sync+restart
+      path: ./raster_scoring
+      target: /app/raster_scoring
+    - action: rebuild
+      path: ./pyproject.toml
+
+services:
+  valkey:
+    image: valkey/valkey:9.1-alpine
+    ports:
+      - 6379
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  
+  api:
+    build: .
+    command: ["fastapi", "run", "--host", "0.0.0.0", "raster_scoring/api.py"]
+    ports:
+      - 8000:8000
+    depends_on:
+      valkey:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+    develop: *default-develop
+
+  worker:
+    build: .
+    command: ["celery", "--app", "raster_scoring.tasks", "worker"]
+    depends_on:
+      valkey:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+    develop: *default-develop
