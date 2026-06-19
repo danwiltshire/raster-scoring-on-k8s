@@ -1,7 +1,7 @@
 [project]
 name = "raster-scoring-on-k8s"
 version = "0.1.0"
-description = "Add your description here"
+description = "Self-teaching Kubernetes with a performant raster scoring app."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
