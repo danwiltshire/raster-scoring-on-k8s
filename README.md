@@ -41,7 +41,7 @@ Using the `external-dns` addon with an EKS Pod Identity created using
 
 The controller synchronises changes to Route 53 and the record is created
 by specifying the [external-dns.alpha.kubernetes.io/hostname](./manifests/ingress.yml#L15) annotation
-on a Ingress resource.
+on an Ingress resource.
 
 ```bash
 # View logs
