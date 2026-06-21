@@ -4,3 +4,4 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 .ruff_cache/
+.DS_Store/
