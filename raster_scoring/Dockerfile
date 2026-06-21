@@ -51,3 +51,5 @@ ENTRYPOINT []
 
 # Use the non-root user to run our application
 USER nonroot
+
+CMD ["fastapi", "run", "--host", "0.0.0.0", "raster_scoring/api.py"]

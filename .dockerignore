@@ -2,3 +2,5 @@
 .venv/
 docker-compose.yml
 __pycache__/
+infrastructure/
+.ruff_cache/

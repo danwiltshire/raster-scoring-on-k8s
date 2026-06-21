@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment # Create a deployment resource
+metadata:
+  name: worker-deployment # Name of the Deployment
+  labels:
+    app: worker # Labels to identify the application
+spec:
+  replicas: 2 # Number of pod replicas for high availability
+  selector:
+    matchLabels:
+      app: worker # Must match the labels in the template
+  template:
+    metadata:
+      labels:
+        app: worker # Labels applied to the pods
+    spec:
+      containers:
+        - name: worker # Name of the container
+          image: 123456789012.dkr.ecr.eu-west-2.amazonaws.com/raster-scoring-shared:api-latest # Replace with the URL of your container image
+          command: ["celery", "--app", "raster_scoring.tasks", "worker", "--loglevel=info"]
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "300m"
+            limits:
+              memory: "1Gi"
+              cpu: "600m"

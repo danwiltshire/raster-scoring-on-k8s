@@ -1,7 +1,10 @@
 import rasterio
 from celery import Celery
+from celery.utils.log import get_task_logger
 
 from raster_scoring.config import settings
+
+logger = get_task_logger(__name__)
 
 app = Celery(
     main="tasks",
@@ -20,6 +23,8 @@ def sample_raster(points: list[dict]) -> list[dict]:
     Returns:
         list of {"id": int, "value": float | None}
     """
+    logger.info("Scoring %s points", len(points))
+
     with rasterio.open(settings.raster_path) as src:
         coords = [(p["lon"], p["lat"]) for p in points]
         nodata = src.nodata

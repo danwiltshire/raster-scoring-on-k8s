@@ -5,7 +5,9 @@ from pydantic import BaseModel
 from raster_scoring.tasks import app as celery_app
 from raster_scoring.tasks import sample_raster
 
-app = FastAPI()
+app = FastAPI(
+    root_path="/api",
+)
 
 
 class Point(BaseModel):
@@ -33,6 +35,11 @@ _STATUS_MAP = {
     "FAILURE": "failed",
     "REVOKED": "cancelled",
 }
+
+
+@app.get("/healthz")
+def health_check():
+    return {"status": "ok"}
 
 
 @app.post("/jobs", response_model=JobResponse, status_code=202)

@@ -18,8 +18,9 @@ services:
       retries: 5
   
   api:
-    build: .
-    command: ["fastapi", "run", "--host", "0.0.0.0", "raster_scoring/api.py"]
+    build:
+      context: .
+      dockerfile: raster_scoring/Dockerfile
     ports:
       - 8000:8000
     depends_on:
@@ -30,11 +31,20 @@ services:
     develop: *default-develop
 
   worker:
-    build: .
-    command: ["celery", "--app", "raster_scoring.tasks", "worker"]
+    build:
+      context: .
+      dockerfile: raster_scoring/Dockerfile
+    command: ["celery", "--app", "raster_scoring.tasks", "worker", "--loglevel=info"]
     depends_on:
       valkey:
         condition: service_healthy
     volumes:
       - ./data:/app/data:ro
     develop: *default-develop
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
