@@ -2,6 +2,8 @@
 
 A small project to self-teach basic Kubernetes concepts in AWS EKS.
 
+![Raster Scoring Screenshot](./docs/images/raster_scoring_screenshot.png)
+
 ## Objectives
 
 | Objective                          | Achieved |
